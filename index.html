@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_cd38a9396b4571d95e2619bd1fd95f28 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 20px; right: 20px; width: 300px; z-index:9999; 
+                background: white; padding: 15px; border-radius: 12px; border: 2px solid #2c3e50; 
+                box-shadow: 5px 5px 15px rgba(0,0,0,0.3); opacity: 0.98; font-family: Arial; font-size: 11px;">
+        <h3 style="margin:0 0 10px 0; color:#c0392b; text-align:center; border-bottom:1px solid #ddd; padding-bottom:5px;">BI & Strateji Dashboard</h3>
+        <div style="margin-bottom:8px;"><b>Analiz Özeti:</b><ul style="padding-left:15px; margin:5px 0;"><li><b>Bornova İl..:</b> 3301m rakibe</li><li><b>Buca Osman..:</b> 2765m rakibe</li><li><b>Büyüktanır..:</b> 1177m rakibe</li><li><b>Dokuz Eylü..:</b> 221m rakibe</li><li><b>Konak Doç...:</b> 1980m rakibe</li></ul></div>
+
+        <div style="background:#f8f9fa; padding:10px; border-radius:8px; margin-bottom:10px; border: 1px solid #eee;">
+            <b>Marka Renk Rehberi:</b><br>
+            <div style="margin-top:5px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+                <span><i class="fa fa-circle" style="color:red;"></i> <b>Bizim Şube</b></span>
+                <span><i class="fa fa-circle" style="color:darkgreen;"></i> Starbucks</span>
+                <span><i class="fa fa-circle" style="color:darkblue;"></i> K. Dünyası</span>
+                <span><i class="fa fa-circle" style="color:orange;"></i> EspressoLab</span>
+                <span><i class="fa fa-circle" style="color:gray;"></i> Diğer Rakip</span>
+                <span><i class="fa fa-user" style="color:blue;"></i> Müşteri (AHP)</span>
+            </div>
+        </div>
+
+        <div style="background:#fdf2f2; padding:8px; border-radius:5px; margin-bottom:10px; border-left:4px solid #e74c3c; font-size:10px;">
+            <b>AHP Karar Modeli:</b> Yer seçimleri; kapasite, ulaşım ve rekabet kriterlerinin Saaty Metodu ile ağırlıklandırılmasıdır.
+        </div>
+        <div style="font-size:10px; color:#34495e;">〰️ <b>AntPath:</b> Dinamik Hizmet Akış Simülasyonu</div>
+        <hr style="margin:8px 0;"><p style="font-size:10px; color:#7f8c8d; text-align:center; margin:0;">💡 Sağ üstten <b>Dark Mode</b>'a geçebilirsiniz.</p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_cd38a9396b4571d95e2619bd1fd95f28" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_cd38a9396b4571d95e2619bd1fd95f28 = L.map(
+                "map_cd38a9396b4571d95e2619bd1fd95f28",
+                {
+                    center: [38.4237, 27.1428],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5b7160b4c9c6d16cb5a1f82df1695ab5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_5b7160b4c9c6d16cb5a1f82df1695ab5.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var tile_layer_92efe22c6c26d0a7a1a838f6467f37c3 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_92efe22c6c26d0a7a1a838f6467f37c3.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var tile_layer_0e1264533f15a16bf73d698c0ce82c35 = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=s\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0e1264533f15a16bf73d698c0ce82c35.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var feature_group_77c7e304f712f69992dd2c26f65857f3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_ab9064056301e72db4cbe994862ac10f = L.heatLayer(
+                [[38.414582307107, 27.12499807961, 71.95], [38.394364704063, 27.057706197164, 73.2], [38.46986802237, 27.166794352925, 60.61], [38.469085921202, 27.139073290913, 70.78], [38.478620761642, 27.139523387398, 83.4], [38.464016003051, 27.217935844544, 68.87], [38.465019816031, 27.217551733438, 80.21], [38.478193225398, 27.211163177289, 60.47], [38.386165738939, 27.17157523393, 79.68], [38.393853436831, 27.176238197049, 77.48], [38.45636262523, 27.117314005786, 74.85], [38.462167072097, 27.109069726504, 68.39], [38.430524736403, 27.136468077955, 61.02], [38.456315003564, 27.117325523973, 68.31], [38.395916396446, 27.093540829729, 70.14], [38.467214304186, 27.12002093343, 73.17], [38.428805892081, 27.143943809942, 75.7], [38.473794831677, 27.097236052388, 82.64], [38.46259079738, 27.21995672687, 49.44], [38.488625760425, 27.111829393388, 80.86], [38.456506263368, 27.120932177193, 67.88], [38.455948928153, 27.11617052222, 69.08], [38.457482758431, 27.123441552983, 51.54], [38.43798525748, 27.147281038443, 76.38], [38.398144019873, 27.074973123974, 68.74]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 15,
+}
+            );
+        
+    
+            heat_map_ab9064056301e72db4cbe994862ac10f.addTo(feature_group_77c7e304f712f69992dd2c26f65857f3);
+        
+    
+            var feature_group_9e681b806f34dc35c563325968d038f6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_9112510caa6eedcb614e04050d112018 = L.marker(
+                [38.414582307107, 27.12499807961],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_6ac250a21feb84f34926fecfab587b95 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_368d0e6366591e1d78647e768de51bf6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6e17fc538004879a134b1ca7a12fbe3f = $(`<div id="html_6e17fc538004879a134b1ca7a12fbe3f" style="width: 100.0%; height: 100.0%;"><b>Atatürk İl Halk Kütüphanesi</b><br><hr>Öğrenci: %56<br>AHP Puanı: 71.95</div>`)[0];
+                popup_368d0e6366591e1d78647e768de51bf6.setContent(html_6e17fc538004879a134b1ca7a12fbe3f);
+            
+        
+
+        marker_9112510caa6eedcb614e04050d112018.bindPopup(popup_368d0e6366591e1d78647e768de51bf6)
+        ;
+
+        
+    
+    
+                marker_9112510caa6eedcb614e04050d112018.setIcon(icon_6ac250a21feb84f34926fecfab587b95);
+            
+    
+            var marker_a7f92f3f0b4318806fb111915492c26c = L.marker(
+                [38.394364704063, 27.057706197164],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_d734291ff5bf70bd879d7e4239a2aa6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cfea2e86085a467477bfb1fa0e73db3d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19f92f9e2dfae007add409e958ab0774 = $(`<div id="html_19f92f9e2dfae007add409e958ab0774" style="width: 100.0%; height: 100.0%;"><b>Balçova İlçe Halk Kütüphanesi</b><br><hr>Öğrenci: %77<br>AHP Puanı: 73.2</div>`)[0];
+                popup_cfea2e86085a467477bfb1fa0e73db3d.setContent(html_19f92f9e2dfae007add409e958ab0774);
+            
+        
+
+        marker_a7f92f3f0b4318806fb111915492c26c.bindPopup(popup_cfea2e86085a467477bfb1fa0e73db3d)
+        ;
+
+        
+    
+    
+                marker_a7f92f3f0b4318806fb111915492c26c.setIcon(icon_d734291ff5bf70bd879d7e4239a2aa6a);
+            
+    
+            var marker_c095fbff9df790fe12fd93add2282c27 = L.marker(
+                [38.46986802237, 27.166794352925],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_8e00634a2fd04c5449c4735029ac6741 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb0d517e5fba7df52bf580f2d0412292 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f18e228ad751ba85d5feff52788a654 = $(`<div id="html_6f18e228ad751ba85d5feff52788a654" style="width: 100.0%; height: 100.0%;"><b>Bayraklı Alpastan İlçe Halk Kütüphanesi</b><br><hr>Öğrenci: %65<br>AHP Puanı: 60.61</div>`)[0];
+                popup_bb0d517e5fba7df52bf580f2d0412292.setContent(html_6f18e228ad751ba85d5feff52788a654);
+            
+        
+
+        marker_c095fbff9df790fe12fd93add2282c27.bindPopup(popup_bb0d517e5fba7df52bf580f2d0412292)
+        ;
+
+        
+    
+    
+                marker_c095fbff9df790fe12fd93add2282c27.setIcon(icon_8e00634a2fd04c5449c4735029ac6741);
+            
+    
+            var marker_655698217608fd2e06c723e03746ecce = L.marker(
+                [38.469085921202, 27.139073290913],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_c07502df9014e431c7b53e8b0f0d1cff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c70801b7f147d0796053bb8ce6abd582 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9d178fa18cf22dbbbf8c7e8202db644 = $(`<div id="html_b9d178fa18cf22dbbbf8c7e8202db644" style="width: 100.0%; height: 100.0%;"><b>Bayraklı Belediyesi Gümüşpala Kütüphanesi</b><br><hr>Öğrenci: %80<br>AHP Puanı: 70.78</div>`)[0];
+                popup_c70801b7f147d0796053bb8ce6abd582.setContent(html_b9d178fa18cf22dbbbf8c7e8202db644);
+            
+        
+
+        marker_655698217608fd2e06c723e03746ecce.bindPopup(popup_c70801b7f147d0796053bb8ce6abd582)
+        ;
+
+        
+    
+    
+                marker_655698217608fd2e06c723e03746ecce.setIcon(icon_c07502df9014e431c7b53e8b0f0d1cff);
+            
+    
+            var marker_5b74183b9a18cb0b29ea3c15c82b34bf = L.marker(
+                [38.478620761642, 27.139523387398],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_0804f3e63f183ca124ba953d729dcff5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9819cb483b08f8e3ee64584e940b29e9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7f8a8176cfbd03e3833a6a589741c70c = $(`<div id="html_7f8a8176cfbd03e3833a6a589741c70c" style="width: 100.0%; height: 100.0%;"><b>Bayraklı Belediyesi İhsan Alyanak Kütüphanesi</b><br><hr>Öğrenci: %88<br>AHP Puanı: 83.4</div>`)[0];
+                popup_9819cb483b08f8e3ee64584e940b29e9.setContent(html_7f8a8176cfbd03e3833a6a589741c70c);
+            
+        
+
+        marker_5b74183b9a18cb0b29ea3c15c82b34bf.bindPopup(popup_9819cb483b08f8e3ee64584e940b29e9)
+        ;
+
+        
+    
+    
+                marker_5b74183b9a18cb0b29ea3c15c82b34bf.setIcon(icon_0804f3e63f183ca124ba953d729dcff5);
+            
+    
+            var marker_58bd4d6cfe5f2617ea66588ffe5cb48f = L.marker(
+                [38.464016003051, 27.217935844544],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_ef5361b54ffd58b432177956969ab085 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cefa6433ed0445e95b0ceb4934a04bc3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da1c9daca5b2c083ef3fa91e4de403e0 = $(`<div id="html_da1c9daca5b2c083ef3fa91e4de403e0" style="width: 100.0%; height: 100.0%;"><b>Bornova Belediyesi Atatürk Kütüphanesi</b><br><hr>Öğrenci: %78<br>AHP Puanı: 68.87</div>`)[0];
+                popup_cefa6433ed0445e95b0ceb4934a04bc3.setContent(html_da1c9daca5b2c083ef3fa91e4de403e0);
+            
+        
+
+        marker_58bd4d6cfe5f2617ea66588ffe5cb48f.bindPopup(popup_cefa6433ed0445e95b0ceb4934a04bc3)
+        ;
+
+        
+    
+    
+                marker_58bd4d6cfe5f2617ea66588ffe5cb48f.setIcon(icon_ef5361b54ffd58b432177956969ab085);
+            
+    
+            var marker_e8c1115adad40183b657777cd069de4d = L.marker(
+                [38.478193225398, 27.211163177289],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_45421797087cdcd8f5d788b899d17885 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e47d8563214de297a4405063d0d5f611 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1a634d8b5119109e562e5650db1857fa = $(`<div id="html_1a634d8b5119109e562e5650db1857fa" style="width: 100.0%; height: 100.0%;"><b>Bornova Mehmet Akif Ersoy Çocuk Ve Gençlik Kütüphanesi</b><br><hr>Öğrenci: %75<br>AHP Puanı: 60.47</div>`)[0];
+                popup_e47d8563214de297a4405063d0d5f611.setContent(html_1a634d8b5119109e562e5650db1857fa);
+            
+        
+
+        marker_e8c1115adad40183b657777cd069de4d.bindPopup(popup_e47d8563214de297a4405063d0d5f611)
+        ;
+
+        
+    
+    
+                marker_e8c1115adad40183b657777cd069de4d.setIcon(icon_45421797087cdcd8f5d788b899d17885);
+            
+    
+            var marker_5dcdd019ff694750d2003719f3a2e347 = L.marker(
+                [38.386165738939, 27.17157523393],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_24c54b59ae52a349bcc9367a39bb6a2b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_168bab50817d04e47d1a7c918d3af101 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a1326db9a694f41e428615316b902116 = $(`<div id="html_a1326db9a694f41e428615316b902116" style="width: 100.0%; height: 100.0%;"><b>Buca İlçe Halk Kütüphanesi</b><br><hr>Öğrenci: %97<br>AHP Puanı: 79.68</div>`)[0];
+                popup_168bab50817d04e47d1a7c918d3af101.setContent(html_a1326db9a694f41e428615316b902116);
+            
+        
+
+        marker_5dcdd019ff694750d2003719f3a2e347.bindPopup(popup_168bab50817d04e47d1a7c918d3af101)
+        ;
+
+        
+    
+    
+                marker_5dcdd019ff694750d2003719f3a2e347.setIcon(icon_24c54b59ae52a349bcc9367a39bb6a2b);
+            
+    
+            var marker_4e13a6451d504c827190ca8fe4e266d3 = L.marker(
+                [38.462167072097, 27.109069726504],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_231a4d2a9cbec1c60d9f97cfddd9d2f4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fc8a0d6f12f4363849c0f32695703ae8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dd974415ff4405562cdf63ab5459f54c = $(`<div id="html_dd974415ff4405562cdf63ab5459f54c" style="width: 100.0%; height: 100.0%;"><b>Cihat Kora Kütüphanesi</b><br><hr>Öğrenci: %78<br>AHP Puanı: 68.39</div>`)[0];
+                popup_fc8a0d6f12f4363849c0f32695703ae8.setContent(html_dd974415ff4405562cdf63ab5459f54c);
+            
+        
+
+        marker_4e13a6451d504c827190ca8fe4e266d3.bindPopup(popup_fc8a0d6f12f4363849c0f32695703ae8)
+        ;
+
+        
+    
+    
+                marker_4e13a6451d504c827190ca8fe4e266d3.setIcon(icon_231a4d2a9cbec1c60d9f97cfddd9d2f4);
+            
+    
+            var marker_c0e6602120330dbafbbd7dadc4856d1f = L.marker(
+                [38.456315003564, 27.117325523973],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_688ff32f184211923012c8638cd05137 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f668fce03266bd246a4d606c03d772ad = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e8edaec133041d409aca4b685b0884eb = $(`<div id="html_e8edaec133041d409aca4b685b0884eb" style="width: 100.0%; height: 100.0%;"><b>Görme Engelliler Kütüphanesi</b><br><hr>Öğrenci: %80<br>AHP Puanı: 68.31</div>`)[0];
+                popup_f668fce03266bd246a4d606c03d772ad.setContent(html_e8edaec133041d409aca4b685b0884eb);
+            
+        
+
+        marker_c0e6602120330dbafbbd7dadc4856d1f.bindPopup(popup_f668fce03266bd246a4d606c03d772ad)
+        ;
+
+        
+    
+    
+                marker_c0e6602120330dbafbbd7dadc4856d1f.setIcon(icon_688ff32f184211923012c8638cd05137);
+            
+    
+            var marker_b13acb5a3f0e0b51c3c4528ebd958d03 = L.marker(
+                [38.395916396446, 27.093540829729],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_369c555d028f4dbde9fcba0aa978928b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fdf500740c93f7de0ce3dae30ef4b38f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2450bc9da57510b19c3db7a273ba1a87 = $(`<div id="html_2450bc9da57510b19c3db7a273ba1a87" style="width: 100.0%; height: 100.0%;"><b>Göztepe Kent Kitaplığı</b><br><hr>Öğrenci: %63<br>AHP Puanı: 70.14</div>`)[0];
+                popup_fdf500740c93f7de0ce3dae30ef4b38f.setContent(html_2450bc9da57510b19c3db7a273ba1a87);
+            
+        
+
+        marker_b13acb5a3f0e0b51c3c4528ebd958d03.bindPopup(popup_fdf500740c93f7de0ce3dae30ef4b38f)
+        ;
+
+        
+    
+    
+                marker_b13acb5a3f0e0b51c3c4528ebd958d03.setIcon(icon_369c555d028f4dbde9fcba0aa978928b);
+            
+    
+            var marker_fe919a827476a00c6d27618806d3b9cc = L.marker(
+                [38.467214304186, 27.12002093343],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_0c71486d1e19d19b57aa08c55123d2b8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6cc4f736d5f35ceeb3193171bfd6e388 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f0f703bfd468e5a746578bcf78178009 = $(`<div id="html_f0f703bfd468e5a746578bcf78178009" style="width: 100.0%; height: 100.0%;"><b>Hidayet Karakuş Kütüphanesi</b><br><hr>Öğrenci: %56<br>AHP Puanı: 73.17</div>`)[0];
+                popup_6cc4f736d5f35ceeb3193171bfd6e388.setContent(html_f0f703bfd468e5a746578bcf78178009);
+            
+        
+
+        marker_fe919a827476a00c6d27618806d3b9cc.bindPopup(popup_6cc4f736d5f35ceeb3193171bfd6e388)
+        ;
+
+        
+    
+    
+                marker_fe919a827476a00c6d27618806d3b9cc.setIcon(icon_0c71486d1e19d19b57aa08c55123d2b8);
+            
+    
+            var marker_f4b1c68ee21b19f10831bf49f9cb9be3 = L.marker(
+                [38.428805892081, 27.143943809942],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_9124a2364fde2bfadba9469def4fb1cd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_55a61f46be0528d30009b31ec107dc8d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_48d0796f338eb0c93a357cf1221ec812 = $(`<div id="html_48d0796f338eb0c93a357cf1221ec812" style="width: 100.0%; height: 100.0%;"><b>İlber Ortaylı Kütüphanesi</b><br><hr>Öğrenci: %62<br>AHP Puanı: 75.7</div>`)[0];
+                popup_55a61f46be0528d30009b31ec107dc8d.setContent(html_48d0796f338eb0c93a357cf1221ec812);
+            
+        
+
+        marker_f4b1c68ee21b19f10831bf49f9cb9be3.bindPopup(popup_55a61f46be0528d30009b31ec107dc8d)
+        ;
+
+        
+    
+    
+                marker_f4b1c68ee21b19f10831bf49f9cb9be3.setIcon(icon_9124a2364fde2bfadba9469def4fb1cd);
+            
+    
+            var marker_69bde32890782f272fb70d0a06d81617 = L.marker(
+                [38.473794831677, 27.097236052388],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_db0e6b74e2a3522c438f3d225b8dc2ed = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0a29b82e376b67a52f71e2a5b2dbc76a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3da3d564d7271e1ed509b3040f8b8c18 = $(`<div id="html_3da3d564d7271e1ed509b3040f8b8c18" style="width: 100.0%; height: 100.0%;"><b>İsmail Hakkı Tonguç Kütüphanesi</b><br><hr>Öğrenci: %82<br>AHP Puanı: 82.64</div>`)[0];
+                popup_0a29b82e376b67a52f71e2a5b2dbc76a.setContent(html_3da3d564d7271e1ed509b3040f8b8c18);
+            
+        
+
+        marker_69bde32890782f272fb70d0a06d81617.bindPopup(popup_0a29b82e376b67a52f71e2a5b2dbc76a)
+        ;
+
+        
+    
+    
+                marker_69bde32890782f272fb70d0a06d81617.setIcon(icon_db0e6b74e2a3522c438f3d225b8dc2ed);
+            
+    
+            var marker_a340450dba54f5dafe9e14aeb070e44d = L.marker(
+                [38.46259079738, 27.21995672687],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_d6cb4578abe5f7f7e5defa0ea1ac1ad2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8ef8dc4b21fa105d4d9a81d88d1a0c9c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5bf638a619ed90fe7f1f1d7376b8e713 = $(`<div id="html_5bf638a619ed90fe7f1f1d7376b8e713" style="width: 100.0%; height: 100.0%;"><b>İzmir Edebiyat Müze Kütüphanesi</b><br><hr>Öğrenci: %51<br>AHP Puanı: 49.44</div>`)[0];
+                popup_8ef8dc4b21fa105d4d9a81d88d1a0c9c.setContent(html_5bf638a619ed90fe7f1f1d7376b8e713);
+            
+        
+
+        marker_a340450dba54f5dafe9e14aeb070e44d.bindPopup(popup_8ef8dc4b21fa105d4d9a81d88d1a0c9c)
+        ;
+
+        
+    
+    
+                marker_a340450dba54f5dafe9e14aeb070e44d.setIcon(icon_d6cb4578abe5f7f7e5defa0ea1ac1ad2);
+            
+    
+            var marker_e00081cbad2142100666e6fd31e30fb5 = L.marker(
+                [38.488625760425, 27.111829393388],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_f3b539f186a933b84d39236bf1c07af7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ceee3f0b6ac14538a8657954c8c8ef87 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_75cd2681c47b21e5e9f5ba5267a40e6e = $(`<div id="html_75cd2681c47b21e5e9f5ba5267a40e6e" style="width: 100.0%; height: 100.0%;"><b>Karşıyaka Belediyesi Hasan Ali Yücel Semt Kütüphanesi</b><br><hr>Öğrenci: %90<br>AHP Puanı: 80.86</div>`)[0];
+                popup_ceee3f0b6ac14538a8657954c8c8ef87.setContent(html_75cd2681c47b21e5e9f5ba5267a40e6e);
+            
+        
+
+        marker_e00081cbad2142100666e6fd31e30fb5.bindPopup(popup_ceee3f0b6ac14538a8657954c8c8ef87)
+        ;
+
+        
+    
+    
+                marker_e00081cbad2142100666e6fd31e30fb5.setIcon(icon_f3b539f186a933b84d39236bf1c07af7);
+            
+    
+            var marker_d0975fa358b7c503254ae2b846167a0e = L.marker(
+                [38.456506263368, 27.120932177193],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_9911c06fe0a9534b5ea5de86625fabf8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95b548cbea5e86d0c929a257a4155a93 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_70ad90c998b0a0937575d4edbad5d880 = $(`<div id="html_70ad90c998b0a0937575d4edbad5d880" style="width: 100.0%; height: 100.0%;"><b>Karşıyaka Çocuk Kütüphanesi</b><br><hr>Öğrenci: %72<br>AHP Puanı: 67.88</div>`)[0];
+                popup_95b548cbea5e86d0c929a257a4155a93.setContent(html_70ad90c998b0a0937575d4edbad5d880);
+            
+        
+
+        marker_d0975fa358b7c503254ae2b846167a0e.bindPopup(popup_95b548cbea5e86d0c929a257a4155a93)
+        ;
+
+        
+    
+    
+                marker_d0975fa358b7c503254ae2b846167a0e.setIcon(icon_9911c06fe0a9534b5ea5de86625fabf8);
+            
+    
+            var marker_a94e6147d969f3ddc4838158ffd15ad4 = L.marker(
+                [38.455948928153, 27.11617052222],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_6ce66d3e86a0dc57569e6d77a45379d4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c19bf3b71eea25a0aca5fbd7269ef6f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0da6de5cd9e3fe8f088058cccb65542 = $(`<div id="html_a0da6de5cd9e3fe8f088058cccb65542" style="width: 100.0%; height: 100.0%;"><b>Karşıyaka Hoca Mithat İlçe Halk Kütüphanesi</b><br><hr>Öğrenci: %75<br>AHP Puanı: 69.08</div>`)[0];
+                popup_c19bf3b71eea25a0aca5fbd7269ef6f3.setContent(html_a0da6de5cd9e3fe8f088058cccb65542);
+            
+        
+
+        marker_a94e6147d969f3ddc4838158ffd15ad4.bindPopup(popup_c19bf3b71eea25a0aca5fbd7269ef6f3)
+        ;
+
+        
+    
+    
+                marker_a94e6147d969f3ddc4838158ffd15ad4.setIcon(icon_6ce66d3e86a0dc57569e6d77a45379d4);
+            
+    
+            var marker_db352ce4053c197327320c8e16a085a2 = L.marker(
+                [38.457482758431, 27.123441552983],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_e7a73b173d5f08b9f6c6dccae9943dcb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_da2a6b8f6cacc9a766d9a4d846acf740 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_055940c029e6a4c351bc475b73e1476a = $(`<div id="html_055940c029e6a4c351bc475b73e1476a" style="width: 100.0%; height: 100.0%;"><b>Karşıyaka Şehircilik Kitaplığı</b><br><hr>Öğrenci: %51<br>AHP Puanı: 51.54</div>`)[0];
+                popup_da2a6b8f6cacc9a766d9a4d846acf740.setContent(html_055940c029e6a4c351bc475b73e1476a);
+            
+        
+
+        marker_db352ce4053c197327320c8e16a085a2.bindPopup(popup_da2a6b8f6cacc9a766d9a4d846acf740)
+        ;
+
+        
+    
+    
+                marker_db352ce4053c197327320c8e16a085a2.setIcon(icon_e7a73b173d5f08b9f6c6dccae9943dcb);
+            
+    
+            var marker_b07c3b2f850fcaf5b6ef0a781f1fee44 = L.marker(
+                [38.43798525748, 27.147281038443],
+                {
+}
+            ).addTo(feature_group_9e681b806f34dc35c563325968d038f6);
+        
+    
+            var icon_c3cafe610bb179027d5be215a23a225c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "user",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b10ad338873a59120d0f1d06af22ca23 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66fbe17d3e64214f2ebf3139902fe715 = $(`<div id="html_66fbe17d3e64214f2ebf3139902fe715" style="width: 100.0%; height: 100.0%;"><b>Kent Kütüphanesi</b><br><hr>Öğrenci: %87<br>AHP Puanı: 76.38</div>`)[0];
+                popup_b10ad338873a59120d0f1d06af22ca23.setContent(html_66fbe17d3e64214f2ebf3139902fe715);
+            
+        
+
+        marker_b07c3b2f850fcaf5b6ef0a781f1fee44.bindPopup(popup_b10ad338873a59120d0f1d06af22ca23)
+        ;
+
+        
+    
+    
+                marker_b07c3b2f850fcaf5b6ef0a781f1fee44.setIcon(icon_c3cafe610bb179027d5be215a23a225c);
+            
+    
+            feature_group_9e681b806f34dc35c563325968d038f6.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var feature_group_6d8925464e4823c9c9af67cd4a2dbde8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_67914e3f5405123bbf94d1365cec3839 = L.marker(
+                [38.4327321, 27.1629841],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_006364fe737fd95e86c78f2bd78ecb67 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_67914e3f5405123bbf94d1365cec3839.setIcon(icon_006364fe737fd95e86c78f2bd78ecb67);
+            
+    
+            var marker_a843d3cf1c048fb44f3949f056dd06a0 = L.marker(
+                [38.4332464, 27.1414587],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_aeef8bef8198e80482da44edf949eba7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_a843d3cf1c048fb44f3949f056dd06a0.setIcon(icon_aeef8bef8198e80482da44edf949eba7);
+            
+    
+            var marker_c56c2115d6c06bc0991ad7a2c3c38d4d = L.marker(
+                [38.404782, 27.0987881],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_439536f8f38087539c8c621fc0dd0f44 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_c56c2115d6c06bc0991ad7a2c3c38d4d.setIcon(icon_439536f8f38087539c8c621fc0dd0f44);
+            
+    
+            var marker_ac52c460ff1732cc0a8418335c051a7a = L.marker(
+                [38.4285351, 27.1363535],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_fcd928c976d625271119f37b5295bd2d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_ac52c460ff1732cc0a8418335c051a7a.setIcon(icon_fcd928c976d625271119f37b5295bd2d);
+            
+    
+            var marker_a162ae26358e1abe57e8011595ff03bf = L.marker(
+                [38.432691, 27.139277999999997],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_eef9d820c02ace38112cd0c52b2de28a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_a162ae26358e1abe57e8011595ff03bf.setIcon(icon_eef9d820c02ace38112cd0c52b2de28a);
+            
+    
+            var marker_9fbd139301ca66cf8316297cf5ed7954 = L.marker(
+                [38.3949229, 27.052623],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_10cd6bb1286713cfcc60167c32502a13 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_9fbd139301ca66cf8316297cf5ed7954.setIcon(icon_10cd6bb1286713cfcc60167c32502a13);
+            
+    
+            var marker_fba63725735d1a123a29fd415db8eb3b = L.marker(
+                [38.4768602, 27.074534699999997],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_72ba5f0f8fa09e992d7447696bd2aca3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_fba63725735d1a123a29fd415db8eb3b.setIcon(icon_72ba5f0f8fa09e992d7447696bd2aca3);
+            
+    
+            var marker_64955ad34191cbb26e62f3b045b16399 = L.marker(
+                [38.435764299999995, 27.1425633],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_9c0ca5934a0c10f0a5ae961d5b6c8f01 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_64955ad34191cbb26e62f3b045b16399.setIcon(icon_9c0ca5934a0c10f0a5ae961d5b6c8f01);
+            
+    
+            var marker_b164e65a2cada3d9f588bf03b3bd669a = L.marker(
+                [38.4358265, 27.1478729],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_ebc11cb1319705efd99c7e45581e0b44 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_b164e65a2cada3d9f588bf03b3bd669a.setIcon(icon_ebc11cb1319705efd99c7e45581e0b44);
+            
+    
+            var marker_ab27b5e7619c58c0d1c891cbff49f5be = L.marker(
+                [38.4590841, 27.0934587],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_d3ddd2493935e233fefab2f56d54d0c3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_ab27b5e7619c58c0d1c891cbff49f5be.setIcon(icon_d3ddd2493935e233fefab2f56d54d0c3);
+            
+    
+            var marker_1c27498c4027cdbde25ea1e54ee0471a = L.marker(
+                [38.435716, 27.1403263],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_e2eed4dbaace6f7cf6eea061acdb5cad = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkblue",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_1c27498c4027cdbde25ea1e54ee0471a.setIcon(icon_e2eed4dbaace6f7cf6eea061acdb5cad);
+            
+    
+            var marker_ac5f04c43f7878e349d67f71b4e35a9a = L.marker(
+                [38.4329814, 27.1392965],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_e63e07f83c0863c65487db6286e8c4dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_ac5f04c43f7878e349d67f71b4e35a9a.setIcon(icon_e63e07f83c0863c65487db6286e8c4dc);
+            
+    
+            var marker_7e538a1a686b7ee2a66f3aa117a12013 = L.marker(
+                [38.433845, 27.138433],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_b254860ee1ef1ba0b5b87a6341d309dd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_7e538a1a686b7ee2a66f3aa117a12013.setIcon(icon_b254860ee1ef1ba0b5b87a6341d309dd);
+            
+    
+            var marker_be5a8de458b40a25d25f160a96b2b998 = L.marker(
+                [38.4226239, 27.1303558],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_3e261b09797f4a784612aa5c97655e2a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_be5a8de458b40a25d25f160a96b2b998.setIcon(icon_3e261b09797f4a784612aa5c97655e2a);
+            
+    
+            var marker_c8c7584f54cab7e2b672e3ef523a59e5 = L.marker(
+                [38.427171, 27.133232999999997],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_57628ef1f30ee680c0cc98d1f479f995 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_c8c7584f54cab7e2b672e3ef523a59e5.setIcon(icon_57628ef1f30ee680c0cc98d1f479f995);
+            
+    
+            var marker_716516bbc65cb0e6313785fb6755891a = L.marker(
+                [38.372862999999995, 27.193261999999997],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_5394c226168558926c79102b2540d47f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_716516bbc65cb0e6313785fb6755891a.setIcon(icon_5394c226168558926c79102b2540d47f);
+            
+    
+            var marker_5693d774ef9003ef7163b95e34f44f44 = L.marker(
+                [38.4410669, 27.1438597],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_9232515db6c6008d1e3a25a64ea3f896 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_5693d774ef9003ef7163b95e34f44f44.setIcon(icon_9232515db6c6008d1e3a25a64ea3f896);
+            
+    
+            var marker_6201682aca64bd4065065c3e414e5403 = L.marker(
+                [38.458808, 27.0942445],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_5012a7d166a3e3153dec31ab46be168a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_6201682aca64bd4065065c3e414e5403.setIcon(icon_5012a7d166a3e3153dec31ab46be168a);
+            
+    
+            var marker_3db4bfb34cb7874035934b3a4eed629a = L.marker(
+                [38.480472899999995, 27.1851755],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_cf9ef5e980cf8a596f4884e0ec7e2947 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_3db4bfb34cb7874035934b3a4eed629a.setIcon(icon_cf9ef5e980cf8a596f4884e0ec7e2947);
+            
+    
+            var marker_cf2e5bff8c91109ca8f093ecf26810f5 = L.marker(
+                [38.452669199999995, 27.1046377],
+                {
+}
+            ).addTo(feature_group_6d8925464e4823c9c9af67cd4a2dbde8);
+        
+    
+            var icon_0d5fc9679b6e19e4261070e4bf3da940 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkgreen",
+  "iconColor": "white",
+  "icon": "minus",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+                marker_cf2e5bff8c91109ca8f093ecf26810f5.setIcon(icon_0d5fc9679b6e19e4261070e4bf3da940);
+            
+    
+            feature_group_6d8925464e4823c9c9af67cd4a2dbde8.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var feature_group_f569eb8d8f271a72a0a89e6986e8ee62 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            ant_path_e54a25c23b9beff83476f841b0619f39 = L.polyline.antPath(
+              [[38.430524736403, 27.136468077955], [38.414582307107, 27.12499807961]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_a3ae9fb1b01e70a1910c4a564f335ce0 = L.polyline.antPath(
+              [[38.398144019873, 27.074973123974], [38.394364704063, 27.057706197164]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_d88ed887fba2f498fe5abcc4bd73c985 = L.polyline.antPath(
+              [[38.465019816031, 27.217551733438], [38.46986802237, 27.166794352925]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_ee75b57c137bb0b216247255f9df4ea9 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.469085921202, 27.139073290913]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_4ca4e78bf60aed1f3a7c60052e6a794d = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.478620761642, 27.139523387398]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_26a8fb6d68e152d8b910f2bb20b8ded8 = L.polyline.antPath(
+              [[38.465019816031, 27.217551733438], [38.464016003051, 27.217935844544]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_c311034e3dacae34acf8b1acc710aa6b = L.polyline.antPath(
+              [[38.465019816031, 27.217551733438], [38.465019816031, 27.217551733438]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_300d389240c88b8e3b8592d1ef8e9ab1 = L.polyline.antPath(
+              [[38.465019816031, 27.217551733438], [38.478193225398, 27.211163177289]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_6ed9ef9a00b50c31985c56cc939219d3 = L.polyline.antPath(
+              [[38.393853436831, 27.176238197049], [38.386165738939, 27.17157523393]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_29c0d926e5bb604ea3f501770d4a8866 = L.polyline.antPath(
+              [[38.393853436831, 27.176238197049], [38.393853436831, 27.176238197049]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_e591aa56f6db0d80fa89828f4ad2cd06 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.45636262523, 27.117314005786]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_0684a554230e74d8ae426cda1b6aec0b = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.462167072097, 27.109069726504]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_7d06472d8d93a885aa74e57319165cc4 = L.polyline.antPath(
+              [[38.430524736403, 27.136468077955], [38.430524736403, 27.136468077955]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_9afb947173a7296057366958516ae780 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.456315003564, 27.117325523973]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_975297fe9be5f2bd743cfbbd0cfe6184 = L.polyline.antPath(
+              [[38.398144019873, 27.074973123974], [38.395916396446, 27.093540829729]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_0e08388f9cb2044df5952e73a58af3c8 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.467214304186, 27.12002093343]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_53e6a7a6d6da8db135699d7faca19e7a = L.polyline.antPath(
+              [[38.430524736403, 27.136468077955], [38.428805892081, 27.143943809942]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_ee338558d1363ba4c65ad8b7fcdfc857 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.473794831677, 27.097236052388]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_d2cccb66cc0b0d88ee56063715763b12 = L.polyline.antPath(
+              [[38.465019816031, 27.217551733438], [38.46259079738, 27.21995672687]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_a4cf19aa773b7f0e8130055197103344 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.488625760425, 27.111829393388]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_d9dae0ca6f3940dc146d7449af0ba1f0 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.456506263368, 27.120932177193]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_f336b59548216b12c9f3fb3954636407 = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.455948928153, 27.11617052222]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_e479e7d45da36f5090454d984d2e8f7c = L.polyline.antPath(
+              [[38.45636262523, 27.117314005786], [38.457482758431, 27.123441552983]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_61867d2ee9d83519893c0323c06e6130 = L.polyline.antPath(
+              [[38.430524736403, 27.136468077955], [38.43798525748, 27.147281038443]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            ant_path_7c703cec5d456bcfbf3787d4b0e52dc6 = L.polyline.antPath(
+              [[38.398144019873, 27.074973123974], [38.398144019873, 27.074973123974]],
+              {
+  "stroke": true,
+  "color": "red",
+  "weight": 2,
+  "opacity": 0.5,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "red",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 1200,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(feature_group_f569eb8d8f271a72a0a89e6986e8ee62);
+        
+    
+            feature_group_f569eb8d8f271a72a0a89e6986e8ee62.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var feature_group_497692a319a5ac391defcbd7d4b89af8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_4c1d9b52150e4c053a70c9a5e74dd80f = L.circle(
+                [38.465019816031, 27.217551733438],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_497692a319a5ac391defcbd7d4b89af8);
+        
+    
+            var circle_5c7f5813120bb535075972a085ca1294 = L.circle(
+                [38.393853436831, 27.176238197049],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_497692a319a5ac391defcbd7d4b89af8);
+        
+    
+            var circle_3d7f5fb90ee52e75bb3059ac073a9e0b = L.circle(
+                [38.45636262523, 27.117314005786],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_497692a319a5ac391defcbd7d4b89af8);
+        
+    
+            var circle_c5117fcebfab79017e0ecd8d502cac4f = L.circle(
+                [38.430524736403, 27.136468077955],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_497692a319a5ac391defcbd7d4b89af8);
+        
+    
+            var circle_0a650ea11f2c3f20b58a5c74e1fb5a1d = L.circle(
+                [38.398144019873, 27.074973123974],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.08, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 500, "stroke": true, "weight": 3}
+            ).addTo(feature_group_497692a319a5ac391defcbd7d4b89af8);
+        
+    
+            feature_group_497692a319a5ac391defcbd7d4b89af8.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var feature_group_8f3bfec4ba182475068615303e2e7118 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_1da1af89e510edc9701db9de28df39f8 = L.marker(
+                [38.465019816031, 27.217551733438],
+                {
+}
+            ).addTo(feature_group_8f3bfec4ba182475068615303e2e7118);
+        
+    
+            var icon_65ce6eaa723098a19e70563e509c9ef6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7d1309b61eefe21a47359553b966bc8e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e0d6ad80a4c7fcd977c3fd635bcf774f = $(`<div id="html_e0d6ad80a4c7fcd977c3fd635bcf774f" style="width: 100.0%; height: 100.0%;"><div style='width:230px; font-family:Arial;'><b>Bornova İlçe Halk Kütüphanesi</b><hr>                 <div style="font-size:10px; margin-top:5px;">Bayraklı Alp: 60.61 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:18.964330413016274%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Bornova Bele: 68.87 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:21.548811013767214%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Bornova İlçe: 80.21 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:25.096996245306634%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Bornova Mehm: 60.47 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:18.92052565707134%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">İzmir Edebiy: 49.44 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:15.46933667083855%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div></div></div>`)[0];
+                popup_7d1309b61eefe21a47359553b966bc8e.setContent(html_e0d6ad80a4c7fcd977c3fd635bcf774f);
+            
+        
+
+        marker_1da1af89e510edc9701db9de28df39f8.bindPopup(popup_7d1309b61eefe21a47359553b966bc8e)
+        ;
+
+        
+    
+    
+                marker_1da1af89e510edc9701db9de28df39f8.setIcon(icon_65ce6eaa723098a19e70563e509c9ef6);
+            
+    
+            var marker_e377d8168c10a20edac0e8468602ac51 = L.marker(
+                [38.393853436831, 27.176238197049],
+                {
+}
+            ).addTo(feature_group_8f3bfec4ba182475068615303e2e7118);
+        
+    
+            var icon_b9aa59309a6f83c8c13f89cf21f7a20f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d449db8750c14f1660d95d0e0dbc656b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_63932cd916941d55e61125f1982fd584 = $(`<div id="html_63932cd916941d55e61125f1982fd584" style="width: 100.0%; height: 100.0%;"><div style='width:230px; font-family:Arial;'><b>Buca Osman Nuri Saygın Şirinyer Halk Kütüphanesi</b><hr>                 <div style="font-size:10px; margin-top:5px;">Buca İlçe Ha: 79.68 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:50.6999236446933%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Buca Osman N: 77.48 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:49.300076355306686%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div></div></div>`)[0];
+                popup_d449db8750c14f1660d95d0e0dbc656b.setContent(html_63932cd916941d55e61125f1982fd584);
+            
+        
+
+        marker_e377d8168c10a20edac0e8468602ac51.bindPopup(popup_d449db8750c14f1660d95d0e0dbc656b)
+        ;
+
+        
+    
+    
+                marker_e377d8168c10a20edac0e8468602ac51.setIcon(icon_b9aa59309a6f83c8c13f89cf21f7a20f);
+            
+    
+            var marker_ead5f43cc4859fab64a7089179fa0d78 = L.marker(
+                [38.45636262523, 27.117314005786],
+                {
+}
+            ).addTo(feature_group_8f3bfec4ba182475068615303e2e7118);
+        
+    
+            var icon_11ab9bac16f96db02510f8a1e28266d3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_acd97e42925297c8ca257eea0c56ce68 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7b7f86cfd5997df3fe83f53eb6a8ffff = $(`<div id="html_7b7f86cfd5997df3fe83f53eb6a8ffff" style="width: 100.0%; height: 100.0%;"><div style='width:230px; font-family:Arial;'><b>Büyüktanır Homeros Kütüphanesi</b><hr>                 <div style="font-size:10px; margin-top:5px;">Bayraklı Bel: 70.78 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:8.94929826779618%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Bayraklı Bel: 83.4 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:10.544948792514857%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Büyüktanır H: 74.85 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:9.463901883929699%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Cihat Kora K: 68.39 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:8.647110886332026%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Görme Engell: 68.31 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:8.636995827538247%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Hidayet Kara: 73.17 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:9.251485649260335%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">İsmail Hakkı: 82.64 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:10.448855733973952%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Karşıyaka Be: 80.86 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:10.223795675812363%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Karşıyaka Ço: 67.88 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:8.582627386521683%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Karşıyaka Ho: 69.08 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:8.734353268428372%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Karşıyaka Şe: 51.54 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:6.516626627892273%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div></div></div>`)[0];
+                popup_acd97e42925297c8ca257eea0c56ce68.setContent(html_7b7f86cfd5997df3fe83f53eb6a8ffff);
+            
+        
+
+        marker_ead5f43cc4859fab64a7089179fa0d78.bindPopup(popup_acd97e42925297c8ca257eea0c56ce68)
+        ;
+
+        
+    
+    
+                marker_ead5f43cc4859fab64a7089179fa0d78.setIcon(icon_11ab9bac16f96db02510f8a1e28266d3);
+            
+    
+            var marker_331d327b382ed4d9d67c73a296590ea3 = L.marker(
+                [38.430524736403, 27.136468077955],
+                {
+}
+            ).addTo(feature_group_8f3bfec4ba182475068615303e2e7118);
+        
+    
+            var icon_65033a66db687eaec89e333e6724d703 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_07bc804273dfeb89b20b76ae881060ca = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7b3b2fb90b1bba4819941e7fefbec66e = $(`<div id="html_7b3b2fb90b1bba4819941e7fefbec66e" style="width: 100.0%; height: 100.0%;"><div style='width:230px; font-family:Arial;'><b>Dokuz Eylül Üniversitesi Kütüphanesi</b><hr>                 <div style="font-size:10px; margin-top:5px;">Atatürk İl H: 71.95 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:25.24118575688476%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Dokuz Eylül : 61.02 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:21.40677074197509%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">İlber Ortayl: 75.7 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:26.556744430801615%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Kent Kütüpha: 76.38 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:26.795299070338537%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div></div></div>`)[0];
+                popup_07bc804273dfeb89b20b76ae881060ca.setContent(html_7b3b2fb90b1bba4819941e7fefbec66e);
+            
+        
+
+        marker_331d327b382ed4d9d67c73a296590ea3.bindPopup(popup_07bc804273dfeb89b20b76ae881060ca)
+        ;
+
+        
+    
+    
+                marker_331d327b382ed4d9d67c73a296590ea3.setIcon(icon_65033a66db687eaec89e333e6724d703);
+            
+    
+            var marker_4839c21bf284e61205205c6258242313 = L.marker(
+                [38.398144019873, 27.074973123974],
+                {
+}
+            ).addTo(feature_group_8f3bfec4ba182475068615303e2e7118);
+        
+    
+            var icon_ca911309c88c0296dc3a1f699c158494 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_48acd4af26c18b553637496f580dc707 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f3561ae479a495fe09f8258638824f78 = $(`<div id="html_f3561ae479a495fe09f8258638824f78" style="width: 100.0%; height: 100.0%;"><div style='width:230px; font-family:Arial;'><b>Konak Doç.Dr.Yaman Aşıkoğlu Kütüphanesi</b><hr>                 <div style="font-size:10px; margin-top:5px;">Balçova İlçe: 73.2 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:34.51527725386647%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Göztepe Kent: 70.14 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:33.072425499811395%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div>                 <div style="font-size:10px; margin-top:5px;">Konak Doç.Dr: 68.74 (AHP)</div>                 <div style="width:100%; background:#eee; height:8px; border-radius:3px;">                     <div style="width:32.41229724632214%; background:#e74c3c; height:8px; border-radius:3px;"></div>                 </div></div></div>`)[0];
+                popup_48acd4af26c18b553637496f580dc707.setContent(html_f3561ae479a495fe09f8258638824f78);
+            
+        
+
+        marker_4839c21bf284e61205205c6258242313.bindPopup(popup_48acd4af26c18b553637496f580dc707)
+        ;
+
+        
+    
+    
+                marker_4839c21bf284e61205205c6258242313.setIcon(icon_ca911309c88c0296dc3a1f699c158494);
+            
+    
+            feature_group_8f3bfec4ba182475068615303e2e7118.addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+        
+    
+            var tile_layer_39b9c4469f6ca90706be233ff951fd07 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detect_retina": false, "max_native_zoom": 20, "max_zoom": 20, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+            var mini_map_ced6af65fd510cd9a15bde1d8a16a388 = new L.Control.MiniMap(
+                tile_layer_39b9c4469f6ca90706be233ff951fd07,
+                {
+  "position": "bottomleft",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": false,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_cd38a9396b4571d95e2619bd1fd95f28.addControl(mini_map_ced6af65fd510cd9a15bde1d8a16a388);
+        
+    
+            var layer_control_c548fee5ba606a3060dd01bffafd859d_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_5b7160b4c9c6d16cb5a1f82df1695ab5,
+                    "Karanl\u0131k Mod" : tile_layer_92efe22c6c26d0a7a1a838f6467f37c3,
+                    "Uydu" : tile_layer_0e1264533f15a16bf73d698c0ce82c35,
+                },
+                overlays :  {
+                    "Is\u0131 Haritas\u0131" : feature_group_77c7e304f712f69992dd2c26f65857f3,
+                    "AHP Analizli Hedef Kitle" : feature_group_9e681b806f34dc35c563325968d038f6,
+                    "Rakip \u015eubeler (Zincirler)" : feature_group_6d8925464e4823c9c9af67cd4a2dbde8,
+                    "Hizmet Ak\u0131\u015f Animasyonu" : feature_group_f569eb8d8f271a72a0a89e6986e8ee62,
+                    "Hizmet Etki Alan\u0131 (500m)" : feature_group_497692a319a5ac391defcbd7d4b89af8,
+                    "Bizim Stratejik \u015eubelerimiz" : feature_group_8f3bfec4ba182475068615303e2e7118,
+                },
+            };
+            let layer_control_c548fee5ba606a3060dd01bffafd859d = L.control.layers(
+                layer_control_c548fee5ba606a3060dd01bffafd859d_layers.base_layers,
+                layer_control_c548fee5ba606a3060dd01bffafd859d_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_cd38a9396b4571d95e2619bd1fd95f28);
+
+        
+</script>
+</html>
